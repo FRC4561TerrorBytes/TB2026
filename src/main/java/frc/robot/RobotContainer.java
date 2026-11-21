@@ -49,6 +49,7 @@ import frc.robot.subsystems.drive.ModuleIOSim;
 import frc.robot.subsystems.drive.ModuleIOTalonFX;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.elevator.ElevatorIO;
+import frc.robot.subsystems.elevator.ElevatorIOReal;
 import frc.robot.subsystems.elevator.ElevatorIOSim;
 import frc.robot.subsystems.extension.Extension;
 import frc.robot.subsystems.extension.ExtensionIO;
@@ -94,7 +95,7 @@ public class RobotContainer {
         extension = 
             new Extension(new ExtensionIO(){});
         elevator = 
-            new Elevator(new ElevatorIO(){});
+            new Elevator(new ElevatorIOReal());
         vision =
             new Vision(
                 drive::addVisionMeasurement,

@@ -20,6 +20,8 @@ import com.ctre.phoenix6.signals.GravityTypeValue;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 import com.ctre.phoenix6.signals.SensorDirectionValue;
+import com.revrobotics.AbsoluteEncoder;
+
 import edu.wpi.first.math.util.Units;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
@@ -33,6 +35,8 @@ import frc.robot.Constants;
 public class ElevatorIOReal implements ElevatorIO {
   private TalonFX elevatorMotor1 = new TalonFX(Constants.ELEVATOR_1_ID);
   private TalonFX elevatorMotor2 = new TalonFX(Constants.ELEVATOR_2_ID);
+  // private CANcoder elevatorEncoder1 = new CANcoder(Constants.ELEVATOR_CANCODER_1_ID);
+  // private CANcoder elevatorEncoder2 = new CANcoder(Constants.ELEVATOR_CANCODER_2_ID);
   private CANcoder elevatorEncoder1 = new CANcoder(Constants.ELEVATOR_CANCODER_1_ID);
   private CANcoder elevatorEncoder2 = new CANcoder(Constants.ELEVATOR_CANCODER_2_ID);
 
@@ -67,11 +71,14 @@ public class ElevatorIOReal implements ElevatorIO {
     ElevatorPIDConfig.kI = 0;
     ElevatorPIDConfig.kD = 0;
 
-    var cancoderConfig = new CANcoderConfiguration();
-    cancoderConfig.MagnetSensor.withMagnetOffset(0);
-    cancoderConfig.MagnetSensor.SensorDirection = SensorDirectionValue.CounterClockwise_Positive;
-    tryUntilOk(5, () -> elevatorEncoder1.getConfigurator().apply(cancoderConfig, 0.25));
-    tryUntilOk(5, () -> elevatorEncoder2.getConfigurator().apply(cancoderConfig, 0.25));
+    var cancoderConfig18T = new CANcoderConfiguration();
+    var cancoderConfig19T = new CANcoderConfiguration();
+    cancoderConfig18T.MagnetSensor.withMagnetOffset(-0.062256 );
+    cancoderConfig18T.MagnetSensor.SensorDirection = SensorDirectionValue.CounterClockwise_Positive;
+    cancoderConfig19T.MagnetSensor.withMagnetOffset(0.357910);
+    cancoderConfig19T.MagnetSensor.SensorDirection = SensorDirectionValue.CounterClockwise_Positive;
+    tryUntilOk(5, () -> elevatorEncoder1.getConfigurator().apply(cancoderConfig18T, 0.25));
+    tryUntilOk(5, () -> elevatorEncoder2.getConfigurator().apply(cancoderConfig19T, 0.25));
 
     var elevatorConfig = new TalonFXConfiguration();
     elevatorConfig.MotorOutput.NeutralMode = NeutralModeValue.Brake;
