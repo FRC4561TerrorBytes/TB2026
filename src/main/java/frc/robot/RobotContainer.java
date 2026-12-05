@@ -185,6 +185,7 @@ public class RobotContainer {
     .and(intakeExtendedTrigger)
     .and(() -> DriverStation.isTeleop())
     .whileTrue(driverRumbleCommand());
+
     // Triggers
 
     // // Driver Controls
@@ -228,6 +229,8 @@ public class RobotContainer {
     driverController.rightTrigger().whileTrue(drive.alignToAngle(() -> drive.getRotationToHub()));
 
 
+    driverController.y()
+    .onTrue(Commands.runOnce(()-> elevator.setElevatorSetpoint(20), elevator));
     // driverController.rightBumper().whileTrue(climber.climbUp().beforeStarting(() -> climber.setIdleMode(NeutralModeValue.Brake)));
     // driverController.leftBumper().whileTrue(climber.climbDown());
   }

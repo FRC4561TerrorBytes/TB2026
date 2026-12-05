@@ -64,22 +64,37 @@ public final class Constants {
 
   public static final int ELEVATOR_1_ID = 23;
   public static final int ELEVATOR_2_ID = 34;
-  public static final double ELEVATOR_SUPPLY_CURRENT_LIMIT = 20;
-  public static final double ELEVATOR_STATOR_CURRENT_LIMIT = 45;
+  public static final double ELEVATOR_SUPPLY_CURRENT_LIMIT = 10;
+  public static final double ELEVATOR_STATOR_CURRENT_LIMIT = 5;
   public static final int ELEVATOR_CANCODER_1_ID = 18;
   public static final int ELEVATOR_CANCODER_2_ID = 19;
-  public static final int ELEVATOR_CANCODER_1_TEETH = 18;
-  public static final int ELEVATOR_CANCODER_2_TEETH = 19;
+
+  // public static final int ELEVATOR_CANCODER_1_TEETH = 18;
+  // public static final int ELEVATOR_CANCODER_2_TEETH = 19;
   public static final int ELEVATOR_CANCODER_1_KEY = 19;
   public static final int ELEVATOR_CANCODER_2_KEY = 324;
+
+  public static final int ELEVATOR_CANCODER_1_TEETH = 18;
+  public static final int ELEVATOR_CANCODER_2_TEETH = 19;
+
+  // public static final int ELEVATOR_CANCODER_1_KEY = 324;
+  // public static final int ELEVATOR_CANCODER_2_KEY = 19;
+
   public static final int ELEVATOR_MAX_STEPS = 342;
-  public static final double ELEVATOR_GEAR_RATIO = 1;
-  //in inches
   public static final double ELEVATOR_MAX_RANGE = 64.9375;
+
+
+  public static final int ELEVATOR_ZERO_OFFSET_INCHES = 12;
+  public static final double ELEVATOR_POSITION_SCALING_FACTOR = ELEVATOR_MAX_RANGE/40;
+
+  // public static final int ELEVATOR_MAX_STEPS = 342;
+  // //in inches
+  // public static final double ELEVATOR_MAX_RANGE = 64.9375;
 
 
   public static final double ELEVATOR_EXTENDED_POSITION = 1;
   public static final double ELEVATOR_RETRACTED_POSITION = 0;
+  public static final double ELEVATOR_GEAR_RATIO = 1;
 
 
   public static final int INDEXER_MOTOR_ID = 67; // Please look over these idk what the limits should be - Sam🔥P

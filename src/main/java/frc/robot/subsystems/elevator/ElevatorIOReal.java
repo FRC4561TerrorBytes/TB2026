@@ -73,9 +73,9 @@ public class ElevatorIOReal implements ElevatorIO {
 
     var cancoderConfig18T = new CANcoderConfiguration();
     var cancoderConfig19T = new CANcoderConfiguration();
-    cancoderConfig18T.MagnetSensor.withMagnetOffset(-0.062256 );
-    cancoderConfig18T.MagnetSensor.SensorDirection = SensorDirectionValue.CounterClockwise_Positive;
-    cancoderConfig19T.MagnetSensor.withMagnetOffset(0.357910);
+    cancoderConfig18T.MagnetSensor.withMagnetOffset(0.122314  );
+    cancoderConfig18T.MagnetSensor.SensorDirection = SensorDirectionValue.Clockwise_Positive;
+    cancoderConfig19T.MagnetSensor.withMagnetOffset(-1.425293 );
     cancoderConfig19T.MagnetSensor.SensorDirection = SensorDirectionValue.CounterClockwise_Positive;
     tryUntilOk(5, () -> elevatorEncoder1.getConfigurator().apply(cancoderConfig18T, 0.25));
     tryUntilOk(5, () -> elevatorEncoder2.getConfigurator().apply(cancoderConfig19T, 0.25));
@@ -101,8 +101,8 @@ public class ElevatorIOReal implements ElevatorIO {
     tryUntilOk(5, () -> elevatorMotor1.getConfigurator().apply(elevatorConfig, 0.25));
     tryUntilOk(5, () -> elevatorMotor2.getConfigurator().apply(elevatorConfig, 0.25));
 
-    cancoder1Position = elevatorEncoder1.getPosition();
-    cancoder2Position = elevatorEncoder2.getPosition();
+    cancoder1Position = elevatorEncoder1.getAbsolutePosition();
+    cancoder2Position = elevatorEncoder2.getAbsolutePosition();
 
     elevator1StatorCurrent = elevatorMotor1.getStatorCurrent();
     elevator1SupplyCurrent = elevatorMotor1.getSupplyCurrent();
@@ -151,6 +151,20 @@ public class ElevatorIOReal implements ElevatorIO {
     inputs.elevatorMotor2Connected = elevator2StatorCurrent.getStatus().isOK();
     inputs.elevatorMotorConnected = inputs.elevatorMotor1Connected && inputs.elevatorMotor2Connected;
 
+    inputs.elevatorEncoder1Connected = cancoder1Position.getStatus().isOK();
+    inputs.elevatorEncoder2Connected = cancoder2Position.getStatus().isOK();
+
+    inputs.elevator1MotorTemp = elevator1Temp.getValueAsDouble();
+    inputs.elevator2MotorTemp = elevator2Temp.getValueAsDouble();
+    inputs.elevator1StatorCurrent = elevator1StatorCurrent.getValueAsDouble();
+    inputs.elevator2StatorCurrent = elevator2StatorCurrent.getValueAsDouble();
+    inputs.elevator1SupplyCurrent = elevator1SupplyCurrent.getValueAsDouble();
+    inputs.elevator2SupplyCurrent = elevator2SupplyCurrent.getValueAsDouble();
+    inputs.elevator1Voltage = elevator1Voltage.getValueAsDouble();
+    inputs.elevator2Voltage = elevator2Voltage.getValueAsDouble();
+
+
+
     elevator1Alert.set(!inputs.elevatorMotor1Connected);
     elevator2Alert.set(!inputs.elevatorMotor2Connected);
     elevator1EncoderAlert.set(!cancoder1Position.getStatus().isOK());
@@ -171,6 +185,8 @@ public class ElevatorIOReal implements ElevatorIO {
     this.elevatorSetpoint = positionInches;
 
     double targetRotations = positionInches * Constants.ELEVATOR_GEAR_RATIO;
+
+    
     
     elevatorMotor1.setControl(m_request_elevator.withPosition(targetRotations));
     elevatorMotor2.setControl(m_request_elevator.withPosition(targetRotations));

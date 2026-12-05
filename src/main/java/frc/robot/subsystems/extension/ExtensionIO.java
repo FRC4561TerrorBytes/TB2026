@@ -20,6 +20,7 @@ public interface ExtensionIO {
         public boolean extensionEncoderConnected = false;
         public double extensionSpeed = 0.0;
     }
+    
 
     public default void updateInputs(ExtensionIOInputs inputs) {}
 

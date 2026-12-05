@@ -64,7 +64,7 @@ public class ElevatorIOSim implements ElevatorIO{
 
     inputs.elevatorAngle = elevator1MotorSim.getAngularPositionRotations() / 1.0;
     inputs.elevatorSetpoint = this.elevatorSetpoint;
-    inputs.elevatorVoltage = this.elevatorAppliedVolts;
+    inputs.elevator1Voltage = this.elevatorAppliedVolts;
   }
 
   @Override
