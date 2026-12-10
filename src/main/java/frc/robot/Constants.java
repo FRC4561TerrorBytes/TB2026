@@ -64,8 +64,8 @@ public final class Constants {
 
   public static final int ELEVATOR_1_ID = 23;
   public static final int ELEVATOR_2_ID = 34;
-  public static final double ELEVATOR_SUPPLY_CURRENT_LIMIT = 10;
-  public static final double ELEVATOR_STATOR_CURRENT_LIMIT = 5;
+  public static final double ELEVATOR_SUPPLY_CURRENT_LIMIT = 30;
+  public static final double ELEVATOR_STATOR_CURRENT_LIMIT = 30;
   public static final int ELEVATOR_CANCODER_1_ID = 18;
   public static final int ELEVATOR_CANCODER_2_ID = 19;
 

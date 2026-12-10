@@ -6,6 +6,8 @@ package frc.robot.subsystems.elevator;
 
 import static frc.robot.util.PhoenixUtil.tryUntilOk;
 
+import org.littletonrobotics.junction.AutoLogOutput;
+
 import com.ctre.phoenix6.BaseStatusSignal;
 import com.ctre.phoenix6.StatusSignal;
 import com.ctre.phoenix6.configs.CANcoderConfiguration;
@@ -172,6 +174,7 @@ public class ElevatorIOReal implements ElevatorIO {
   }
 
   @Override
+  @AutoLogOutput
   public void updateAbsolutePosition(double absoluteInches) {
 
     double physicalRotations = absoluteInches * Constants.ELEVATOR_GEAR_RATIO;
