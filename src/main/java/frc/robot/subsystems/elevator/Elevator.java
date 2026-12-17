@@ -72,6 +72,5 @@ public class Elevator extends SubsystemBase {
     Logger.recordOutput("Elevator/AbsolutePositionInches", getElevatorPositionInches());
 
     double absoluteInches = getPositionFromAngles(inputs.cancoder1Deg, inputs.cancoder2Deg);
-    io.updateAbsolutePosition(absoluteInches);
   }
 }

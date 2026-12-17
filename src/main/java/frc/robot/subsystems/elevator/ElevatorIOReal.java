@@ -49,6 +49,9 @@ public class ElevatorIOReal implements ElevatorIO {
   private final StatusSignal<Temperature> elevator1Temp;
   private final StatusSignal<Angle> cancoder1Position;
   private final StatusSignal<Angle> cancoder2Position;
+  private final StatusSignal<Angle> elevator1Position;
+  private final StatusSignal<Angle> elevator2Position;
+
 
   private final StatusSignal<Current> elevator2StatorCurrent;
   private final StatusSignal<Current> elevator2SupplyCurrent;
@@ -69,7 +72,7 @@ public class ElevatorIOReal implements ElevatorIO {
     ElevatorPIDConfig.GravityType = GravityTypeValue.Elevator_Static;
     ElevatorPIDConfig.kV = 0;
     ElevatorPIDConfig.kA = 0;
-    ElevatorPIDConfig.kP = 75; 
+    ElevatorPIDConfig.kP = 20; 
     ElevatorPIDConfig.kI = 0;
     ElevatorPIDConfig.kD = 0;
 
@@ -105,6 +108,8 @@ public class ElevatorIOReal implements ElevatorIO {
 
     cancoder1Position = elevatorEncoder1.getAbsolutePosition();
     cancoder2Position = elevatorEncoder2.getAbsolutePosition();
+    elevator1Position = elevatorMotor1.getPosition();
+    elevator2Position = elevatorMotor2.getPosition();
 
     elevator1StatorCurrent = elevatorMotor1.getStatorCurrent();
     elevator1SupplyCurrent = elevatorMotor1.getSupplyCurrent();
@@ -120,6 +125,8 @@ public class ElevatorIOReal implements ElevatorIO {
 
     BaseStatusSignal.setUpdateFrequencyForAll(
         50.0,
+        elevator1Position,
+        elevator2Position,
         cancoder1Position,
         cancoder2Position,
         elevator1StatorCurrent,
@@ -135,14 +142,15 @@ public class ElevatorIOReal implements ElevatorIO {
     );
 
     ParentDevice.optimizeBusUtilizationForAll(elevatorMotor1, elevatorMotor2);
+    updateAbsolutePosition(Elevator.getPositionFromAngles(cancoder1Position.getValueAsDouble(), cancoder2Position.getValueAsDouble()));
   }
 
   @Override
   public void updateInputs(ElevatorIOInputs inputs) {
     BaseStatusSignal.refreshAll(
         cancoder1Position, cancoder2Position,
-        elevator1StatorCurrent, elevator1SupplyCurrent, elevator1Speed, elevator1Voltage, elevator1Temp,
-        elevator2StatorCurrent, elevator2SupplyCurrent, elevator2Speed, elevator2Voltage, elevator2Temp
+        elevator1StatorCurrent, elevator1SupplyCurrent, elevator1Speed, elevator1Voltage, elevator1Temp, elevator1Position,
+        elevator2StatorCurrent, elevator2SupplyCurrent, elevator2Speed, elevator2Voltage, elevator2Temp, elevator2Position
     );
 
     inputs.cancoder1Deg = Units.rotationsToDegrees(cancoder1Position.getValueAsDouble());
@@ -164,7 +172,8 @@ public class ElevatorIOReal implements ElevatorIO {
     inputs.elevator2SupplyCurrent = elevator2SupplyCurrent.getValueAsDouble();
     inputs.elevator1Voltage = elevator1Voltage.getValueAsDouble();
     inputs.elevator2Voltage = elevator2Voltage.getValueAsDouble();
-
+    inputs.elevator1Position = elevator1Position.getValueAsDouble();
+    inputs.elevator2Position = elevator2Position.getValueAsDouble();
 
 
     elevator1Alert.set(!inputs.elevatorMotor1Connected);
@@ -174,13 +183,13 @@ public class ElevatorIOReal implements ElevatorIO {
   }
 
   @Override
-  @AutoLogOutput
   public void updateAbsolutePosition(double absoluteInches) {
 
     double physicalRotations = absoluteInches * Constants.ELEVATOR_GEAR_RATIO;
-
+  
     elevatorMotor1.setPosition(physicalRotations);
     elevatorMotor2.setPosition(physicalRotations);
+
   }
 
   @Override
@@ -191,7 +200,7 @@ public class ElevatorIOReal implements ElevatorIO {
 
     
     
-    elevatorMotor1.setControl(m_request_elevator.withPosition(targetRotations));
-    elevatorMotor2.setControl(m_request_elevator.withPosition(targetRotations));
+    //elevatorMotor1.setControl(m_request_elevator.withPosition(targetRotations));
+    //elevatorMotor2.setControl(m_request_elevator.withPosition(targetRotations));
   }
 }

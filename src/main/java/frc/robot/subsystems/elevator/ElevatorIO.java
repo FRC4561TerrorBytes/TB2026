@@ -7,6 +7,8 @@ import org.littletonrobotics.junction.AutoLog;
 public interface ElevatorIO {
     @AutoLog
     public static class ElevatorIOInputs {
+        public double elevator1Position = 0.0;
+        public double elevator2Position = 0.0;
         public double elevatorSetpoint = 0.0;
         public double elevator1StatorCurrent = 0.0;
         public double elevator1SupplyCurrent = 0.0;
