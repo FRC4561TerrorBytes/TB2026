@@ -37,8 +37,6 @@ import frc.robot.Constants;
 public class ElevatorIOReal implements ElevatorIO {
   private TalonFX elevatorMotor1 = new TalonFX(Constants.ELEVATOR_1_ID);
   private TalonFX elevatorMotor2 = new TalonFX(Constants.ELEVATOR_2_ID);
-  // private CANcoder elevatorEncoder1 = new CANcoder(Constants.ELEVATOR_CANCODER_1_ID);
-  // private CANcoder elevatorEncoder2 = new CANcoder(Constants.ELEVATOR_CANCODER_2_ID);
   private CANcoder elevatorEncoder1 = new CANcoder(Constants.ELEVATOR_CANCODER_1_ID);
   private CANcoder elevatorEncoder2 = new CANcoder(Constants.ELEVATOR_CANCODER_2_ID);
 
@@ -93,7 +91,7 @@ public class ElevatorIOReal implements ElevatorIO {
     elevatorConfig.Feedback.FeedbackSensorSource = FeedbackSensorSourceValue.RotorSensor;
     
     elevatorConfig.MotionMagic.MotionMagicCruiseVelocity = 100;
-    elevatorConfig.MotionMagic.MotionMagicAcceleration = elevatorConfig.MotionMagic.MotionMagicCruiseVelocity / 0.050;
+    elevatorConfig.MotionMagic.MotionMagicAcceleration = elevatorConfig.MotionMagic.MotionMagicCruiseVelocity / 0.050; // 2000
     elevatorConfig.MotionMagic.MotionMagicExpo_kV = 0.12;
     elevatorConfig.MotionMagic.MotionMagicExpo_kA = 0.1;
     elevatorConfig.ClosedLoopGeneral.ContinuousWrap = false;
@@ -141,7 +139,7 @@ public class ElevatorIOReal implements ElevatorIO {
         elevator2Temp
     );
 
-    ParentDevice.optimizeBusUtilizationForAll(elevatorMotor1, elevatorMotor2);
+    ParentDevice.optimizeBusUtilizationForAll(elevatorMotor1, elevatorMotor2, elevatorEncoder1, elevatorEncoder2);
     updateAbsolutePosition(Elevator.getPositionFromAngles(cancoder1Position.getValueAsDouble(), cancoder2Position.getValueAsDouble()));
   }
 
@@ -176,6 +174,7 @@ public class ElevatorIOReal implements ElevatorIO {
     inputs.elevator2Position = elevator2Position.getValueAsDouble();
 
 
+
     elevator1Alert.set(!inputs.elevatorMotor1Connected);
     elevator2Alert.set(!inputs.elevatorMotor2Connected);
     elevator1EncoderAlert.set(!cancoder1Position.getStatus().isOK());
@@ -200,7 +199,7 @@ public class ElevatorIOReal implements ElevatorIO {
 
     
     
-    //elevatorMotor1.setControl(m_request_elevator.withPosition(targetRotations));
-    //elevatorMotor2.setControl(m_request_elevator.withPosition(targetRotations));
+    elevatorMotor1.setControl(m_request_elevator.withPosition(targetRotations));
+    elevatorMotor2.setControl(m_request_elevator.withPosition(targetRotations));
   }
 }

@@ -36,19 +36,19 @@ public class Elevator extends SubsystemBase {
   }
 
   public static double getPositionFromAngles(double deg1, double deg2) {
-  deg1 = ((deg1 % 360.0) + 360.0) % 360.0;
-  deg2 = ((deg2 % 360.0) + 360.0) % 360.0;
+  deg1 = ((deg1 % 360.0) + 360.0) % 360.0; //does this instead of just deg1 % 360 to enforce positive output
+  deg2 = ((deg2 % 360.0) + 360.0) % 360.0; //same thing
 
-  int r1 = (int) ((deg1 / 360.0) * Constants.ELEVATOR_CANCODER_1_TEETH);
-  int r2 = (int) ((deg2 / 360.0) * Constants.ELEVATOR_CANCODER_2_TEETH);
+  int teeth1 = (int) ((deg1 / 360.0) * Constants.ELEVATOR_CANCODER_1_TEETH + 0.5);
+  int teeth2 = (int) ((deg2 / 360.0) * Constants.ELEVATOR_CANCODER_2_TEETH + 0.5);
 
-  if (r1 >= Constants.ELEVATOR_CANCODER_1_TEETH) r1 = 0;
-  if (r2 >= Constants.ELEVATOR_CANCODER_2_TEETH) r2 = 0;
+  if (teeth1 >= Constants.ELEVATOR_CANCODER_1_TEETH) teeth1 = 0;
+  if (teeth2 >= Constants.ELEVATOR_CANCODER_2_TEETH) teeth2 = 0;
 
-  r1 = (Constants.ELEVATOR_CANCODER_1_TEETH - r1) % Constants.ELEVATOR_CANCODER_1_TEETH;
+  teeth1 = (Constants.ELEVATOR_CANCODER_1_TEETH - teeth1) % Constants.ELEVATOR_CANCODER_1_TEETH;
 
-  int val1 = r1 * Constants.ELEVATOR_CANCODER_1_KEY; // r1 * 19
-  int val2 = r2 * Constants.ELEVATOR_CANCODER_2_KEY; // r2 * 324
+  int val1 = teeth1 * Constants.ELEVATOR_CANCODER_1_KEY; // teeth1 * 19
+  int val2 = teeth2 * Constants.ELEVATOR_CANCODER_2_KEY; // teeth2 * 324
 
   int totalSteps = (val1 + val2) % Constants.ELEVATOR_MAX_STEPS;
   double inchesPerStep = Constants.ELEVATOR_MAX_RANGE / Constants.ELEVATOR_MAX_STEPS;
