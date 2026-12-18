@@ -141,6 +141,9 @@ public class ElevatorIOReal implements ElevatorIO {
 
     ParentDevice.optimizeBusUtilizationForAll(elevatorMotor1, elevatorMotor2, elevatorEncoder1, elevatorEncoder2);
 
+
+    BaseStatusSignal.waitForAll(0.25, cancoder1Position, cancoder2Position); //test this, not sure if it works
+    
     double deg1 = Units.rotationsToDegrees(cancoder1Position.getValueAsDouble());
     double deg2 = Units.rotationsToDegrees(cancoder2Position.getValueAsDouble());
     updateAbsolutePosition(Elevator.getPositionFromAngles(deg1, deg2));
